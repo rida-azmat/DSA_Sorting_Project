@@ -1,4 +1,5 @@
 import java.io.*;
+import java.util.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -6,11 +7,11 @@ public class CSVHelper {
 
     public static String headerLine = "";
 
-    // CSV file se saara data read karke Record[] array mein return karta hai
+
     public static Record[] readCSV(String filePath) throws IOException {
         List<Record> list = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
-            headerLine = br.readLine(); // Pehli row (column names) save kar lein
+            headerLine = br.readLine();
             String line;
             while ((line = br.readLine()) != null) {
                 if (line.trim().isEmpty()) continue;
